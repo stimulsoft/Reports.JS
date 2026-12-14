@@ -1,7 +1,7 @@
 /*
 Stimulsoft.Reports.JS
-Version: 2026.4.4
-Build date: 2026.11.25
+Version: 2026.4.5
+Build date: 2026.12.10
 License: https://www.stimulsoft.com/en/licensing/reports
 */
 export namespace Stimulsoft.System {
@@ -2559,14 +2559,17 @@ export namespace Stimulsoft.System.Data {
         private fillTable;
         private fillRow;
         private addNodeValueToRowIntoColumn;
+        private parseXsdDuration;
         private linkTables;
         private getStorageTypeOrDefault;
         private findTable;
         private findColumns;
         writeXml(writeSchema?: boolean): string;
+        private formatXsdValue;
         private correctNumberValue;
         private writeXsd;
-        private getTypeFromStorageType;
+        private writeColumnXsd;
+        private getXsdTypeAttributes;
         constructor(dataSetName?: string);
     }
 }
@@ -38605,6 +38608,7 @@ export namespace Stimulsoft.Report.Dictionary {
     import StiHierarchicalBand = Stimulsoft.Report.Components.StiHierarchicalBand;
     class StiHierarchicalDataSort implements IComparer<any> {
         private dataSource;
+        private band;
         private keyColumn;
         private masterKeyColumn;
         private parentValue;
@@ -38612,6 +38616,8 @@ export namespace Stimulsoft.Report.Dictionary {
         compare(x: any, y: any): number;
         private getParentValue;
         process(rowToConditions: Hashtable): void;
+        private getRootValue;
+        private isExpression;
         private createTree;
         private setLevelAndSort;
         private createRowList;
@@ -44847,6 +44853,7 @@ export namespace Stimulsoft.Report.Export {
         private hyperlinksToTag;
         pointerToBookmark: Hashtable;
         private pointerToTag;
+        private bookmarkGuids;
         private maxCoordY;
         private defaultLinePrimitiveWidth;
         useCacheMode: boolean;
@@ -44869,6 +44876,8 @@ export namespace Stimulsoft.Report.Export {
         private renderComponent;
         private getCellRectangle;
         private cutRectangleFromCellsMap;
+        private collectBookmarkGuids;
+        private isEmptyContainerWithUnusedGuid;
         isComponentHasInteraction(component: StiComponent): boolean;
         isComponentHasEvent: (component: StiComponent) => boolean | Function;
         scanComponentsPlacement(optimize: boolean, exportObjectFormatting?: boolean): void;
