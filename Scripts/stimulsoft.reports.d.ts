@@ -1,7 +1,7 @@
 /*
 Stimulsoft.Reports.JS
-Version: 2026.4.5
-Build date: 2026.12.10
+Version: 2026.4.6
+Build date: 2026.12.22
 License: https://www.stimulsoft.com/en/licensing/reports
 */
 export namespace Stimulsoft.System {
@@ -21765,6 +21765,13 @@ export namespace Stimulsoft.Report.Components {
         get canBreak(): boolean;
         set canBreak(value: boolean);
         break(dividedComponent: StiComponent, devideFactor: number, REFdivideLine: any): boolean;
+        isChecked(): boolean;
+        isUnchecked(): boolean;
+        private isTrueValue;
+        getStateForText(): boolean;
+        setChecked(isChecked: boolean): void;
+        private static splitValues;
+        private static isValuesValid;
         invokeEvents(): void;
         invokeEventsAsync(): Promise<void>;
         getCheckedEvent: StiEvent;
@@ -21779,7 +21786,9 @@ export namespace Stimulsoft.Report.Components {
         private _checkStyle;
         get checkStyle(): StiCheckStyle;
         set checkStyle(value: StiCheckStyle);
-        values: string;
+        private _values;
+        get values(): string;
+        set values(value: string);
         checkStyleForTrue: StiCheckStyle;
         checkStyleForFalse: StiCheckStyle;
         checked: string;
@@ -43624,7 +43633,7 @@ export namespace Stimulsoft.Report.Export {
         private static writeDataBarPath;
         static saveComponentToString(component: StiComponent, imageResolution?: number, isDesigner?: boolean, ignoreIsImage?: boolean, scaleCorrection?: number): string;
         static saveToString(report: StiReport, page: StiPage, standalone?: boolean, imageResolution?: number): string;
-        static writeCheckBox(writer: XmlTextWriter, svgData: StiSvgData, checkedValue: any): void;
+        static writeCheckBox(writer: XmlTextWriter, svgData: StiSvgData, isDesigner?: boolean): void;
         private static getCheckBoxData;
         static writeTextInCells(writer: XmlTextWriter, svgData: StiSvgData): void;
         static renderIcon(image: StiImage, zoom: number, baseWidth: number, baseHeight: number): string;
@@ -63163,12 +63172,30 @@ export namespace Stimulsoft.Report.Gauge.Helpers {
 }
 
 export namespace Stimulsoft.Report.Gauge.Helpers {
+    import Font = Stimulsoft.System.Drawing.Font;
     import IStiGauge = Stimulsoft.Report.Components.Gauge.IStiGauge;
     import StiGauge = Stimulsoft.Report.Components.StiGauge;
+    import StiTickLabelBase = Stimulsoft.Report.Components.Gauge.Primitives.StiTickLabelBase;
     class StiGaugeInitHelper {
+        private static labelFontReferenceSize;
+        private static minLabelFontScale;
+        private static labelFontSize;
+        private static maxLabelIntervals;
+        private static labelGap;
+        private static roundStepDigits;
         static isGaugeV2(gauge: IStiGauge): boolean;
         static init(gauge: StiGauge, type: StiGaugeType, skipText?: boolean): any;
         static prepare(gauge: IStiGauge): void;
+        static getLabelFont(label: StiTickLabelBase, zoom: number): Font;
+        private static isReportPresetGauge;
+        private static getLabelFontSize;
+        private static fitLabels;
+        private static allowLabelStyle;
+        private static isDefaultLabelLook;
+        private static getRoundStep;
+        private static getWidestLabel;
+        private static getLabelsLength;
+        private static isVerticalScale;
         private static isFullCircularScale;
         private static createFullCircularScale;
         private static isHalfCircularScale;
